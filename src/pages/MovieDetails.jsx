@@ -9,7 +9,7 @@ export default function MovieDetails(prop) {
     if (!movie) {
         return (
             <main style={{ textAlign: "center", padding: "40px 20px" }}>
-                <p style={{ fontSize: "1.2rem" }}>Movie not found</p>
+                <p style={{ fontSize: "1rem" }}>Movie not found</p>
                 <Link to="/" style={{ color: "#1f5a6e", fontWeight: "bold" }}>
                     Back to Home
                 </Link>
@@ -23,8 +23,7 @@ export default function MovieDetails(prop) {
         <main style={{ maxWidth: "900px", margin: "0 auto", padding: "30px 20px" }}>
             <Link
                 to="/"
-                style={{ display: "inline-block", marginBottom: "20px", color: "#1f5a6e", textDecoration: "none", fontWeight: "bold" }}
-            >
+                style={{ display: "flex",  marginBottom: "20px", color: "#1f5a6e", textDecoration: "none", fontWeight: "bold" }}>
                 Back to movies
             </Link>
 
@@ -32,17 +31,17 @@ export default function MovieDetails(prop) {
                 <img
                     src={movie.poster}
                     alt={movie.title}
-                    style={{ width: "280px", borderRadius: "12px", objectFit: "cover" }}
+                    style={{ height: "300px", borderRadius: "12px", objectFit: "cover" }}
                 />
 
                 <div style={{ flex: 1, minWidth: "260px" }}>
-                    <h1 style={{ margin: "0 0 10px 0", color: "#1f5a6e" }}>
+                    <h1 style={{ margin: "0 0 10px 0", color: "#1f5a6e", display:"flex"}}>
                         {movie.title} ({movie.year})
                     </h1>
-                    <p style={{ fontSize: "1.1rem", margin: "0 0 16px 0" }}>
+                    <p style={{ fontSize: "1.1rem", margin: "0 0 16px 0", display: "flex"}}>
                         ☆ {movie.rating} / 10
                     </p>
-                    <p style={{ lineHeight: "1.6", color: "#374151", marginBottom: "24px" }}>
+                    <p style={{ lineHeight: "1.6", color: "#374151", marginBottom: "24px", display:"flex" }}>
                         {movie.overview || "No description available yet"}
                     </p>
 
@@ -56,7 +55,8 @@ export default function MovieDetails(prop) {
                             color: isInWatchlist ? "#1f5a6e" : "white",
                             fontSize: "1rem",
                             fontWeight: "bold",
-                            cursor: "pointer"
+                            cursor: "pointer",
+                            display: "flex"
                         }}
                     >
                         {isInWatchlist ? "Remove from Watchlist" : "+ Add to Watchlist"}
