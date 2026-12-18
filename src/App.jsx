@@ -1,10 +1,13 @@
-import {useState} from 'react';
-import {BrowserRouter} from 'react-router-dom';
+import {useState, useEffect} from 'react';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import MovieCard from './components/MovieCard.jsx';
 import MovieList from './components/MovieList.jsx'; 
 import Footer from './components/Footer.jsx';
+import HomePage from "./pages/HomePage.jsx";
+import MovieDetails from "./pages/MovieDetails.jsx"; 
+import Watchlist from "./pages/Watchlist.jsx";
 
 const SAMPLE_MOVIES = [
   {
@@ -16,7 +19,7 @@ const SAMPLE_MOVIES = [
   },
     {
     id: 2,
-    title: "Interstellar",
+    title: "inside out",
     year: "2014",
     rating: "8.7",
     poster: "#"
@@ -55,18 +58,44 @@ function App() {
   return (
     <BrowserRouter>
       <Navbar watchlistCount={watchlist.length} />
-      <SearchBar
-        searchMovie={searchMovie}
-        setSearchMovie={setSearchMovie}
-        onSearch={handleSearch}
-        onReset={handleReset}
-      />
-      <MovieList
-        movies={filteredMovies}
-        watchlist={watchlist}
-        onToggleWatchlist={handleToggleWatchlist}
-      />
-      <Footer message="Contact me at my Tiktok! @fed_med" bottom="Copyright © 2026 Hey Fed Studio. All rights reserved."/>
+      <header title="Movie App" message="Search for movies, check ratings and save your watchlist!"/>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              movies={filteredMovies}
+              watchlist={watchlist}
+              searchMovie={searchMovie}
+              setSearchMovie={setSearchMovie}
+              onSearch={handleSearch}
+              onReset={handleReset}
+              onToggleWatchlist={handleToggleWatchlist}
+            />
+          }
+        />
+        <Route
+          path="/movie/:id"
+          element={
+            <MovieDetails
+              movies={SAMPLE_MOVIES}
+              watchlist={watchlist}
+              onToggleWatchlist={handleToggleWatchlist}
+            />
+          }
+        />
+        <Route
+          path="/watchlist"
+          element={
+            <Watchlist
+              watchlist={watchlist}
+              onToggleWatchlist={handleToggleWatchlist}
+            />
+          }
+        />
+      </Routes>
+
+      <Footer message="Movie App" bottom="Copyright © 2026 Hey Fed Studio. All rights reserved."/>
     </BrowserRouter>
   );
 }
