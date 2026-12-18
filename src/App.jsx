@@ -1,12 +1,12 @@
-import {useState, useEffect} from 'react';
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import MovieCard from './components/MovieCard.jsx';
-import MovieList from './components/MovieList.jsx'; 
+import MovieList from './components/MovieList.jsx';
 import Footer from './components/Footer.jsx';
 import HomePage from "./pages/HomePage.jsx";
-import MovieDetails from "./pages/MovieDetails.jsx"; 
+import MovieDetails from "./pages/MovieDetails.jsx";
 import Watchlist from "./pages/Watchlist.jsx";
 
 const SAMPLE_MOVIES = [
@@ -17,7 +17,7 @@ const SAMPLE_MOVIES = [
     rating: "8.7",
     poster: "#"
   },
-    {
+  {
     id: 2,
     title: "inside out",
     year: "2014",
@@ -28,7 +28,7 @@ const SAMPLE_MOVIES = [
 
 
 function App() {
-  const [searchMovie, setSearchMovie] = useState ("");
+  const [searchMovie, setSearchMovie] = useState("");
   const [query, setQuery] = useState("");
   const [watchlist, setWatchlist] = useState([]);
 
@@ -36,12 +36,12 @@ function App() {
     movie.title.toLowerCase().includes(query.toLowerCase())
   );
 
-  function handleSearch(){
-    console.log("Searching:", searchMovie);
+  function handleSearch() {
     setQuery(searchMovie);
   }
 
-  function handleReset(){
+
+  function handleReset() {
     setSearchMovie("");
     setQuery("");
   }
@@ -58,7 +58,7 @@ function App() {
   return (
     <BrowserRouter>
       <Navbar watchlistCount={watchlist.length} />
-      <header title="Movie App" message="Search for movies, check ratings and save your watchlist!"/>
+      <header title="Movie App" message="Search for movies, check ratings and save your watchlist!" />
       <Routes>
         <Route
           path="/"
@@ -95,7 +95,7 @@ function App() {
         />
       </Routes>
 
-      <Footer message="Movie App" bottom="Copyright © 2026 Hey Fed Studio. All rights reserved."/>
+      <Footer message="Movie App" bottom="Copyright © 2026 Hey Fed Studio. All rights reserved." />
     </BrowserRouter>
   );
 }
