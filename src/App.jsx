@@ -30,7 +30,15 @@ const SAMPLE_MOVIES = [
 function App() {
   const [searchMovie, setSearchMovie] = useState("");
   const [query, setQuery] = useState("");
-  const [watchlist, setWatchlist] = useState([]);
+  const [watchlist, setWatchlist] = useState(() => {
+    const saved = localStorage.getItem("movie-watchlist");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("movie-watchlist", JSON.stringify(watchlist));
+  }, [watchlist]);
+
 
   const filteredMovies = SAMPLE_MOVIES.filter((movie) =>
     movie.title.toLowerCase().includes(query.toLowerCase())
