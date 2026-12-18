@@ -85,7 +85,7 @@ useEffect(() => {
   }
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/movieapp">
       <Navbar watchlistCount={watchlist.length} />
       <header title="Movie App" message="Search for movies, check ratings and save your watchlist!" />
       
