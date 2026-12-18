@@ -3,6 +3,7 @@ import {BrowserRouter} from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import MovieCard from './components/MovieCard.jsx';
+import MovieList from './components/MovieList.jsx'; 
 
 const SAMPLE_MOVIES = [
   {
@@ -33,6 +34,7 @@ function App() {
 
   function handleSearch(){
     console.log("Searching:", searchMovie);
+    setQuery(searchMovie);
   }
 
   function handleReset(){
@@ -51,18 +53,18 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar watchlistCount={0} />
-      <SearchBar searchMovie = {searchMovie} setSearchMovie = {setSearchMovie} onSearch = {handleSearch} onReset = {handleReset}/>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "20px", padding: "20px" }}>
-        {filteredMovies.map((movie) => (
-          <MovieCard
-            key={movie.id}
-            movie={movie}
-            isInWatchlist={watchlist.some((item) => item.id === movie.id)}
-            onToggleWatchlist={handleToggleWatchlist}
-          />
-        ))}
-      </div>
+      <Navbar watchlistCount={watchlist.length} />
+      <SearchBar
+        searchMovie={searchMovie}
+        setSearchMovie={setSearchMovie}
+        onSearch={handleSearch}
+        onReset={handleReset}
+      />
+      <MovieList
+        movies={filteredMovies}
+        watchlist={watchlist}
+        onToggleWatchlist={handleToggleWatchlist}
+      />
     </BrowserRouter>
   );
 }
