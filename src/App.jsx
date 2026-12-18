@@ -4,6 +4,7 @@ import Navbar from './components/Navbar.jsx';
 import SearchBar from './components/SearchBar.jsx';
 import MovieCard from './components/MovieCard.jsx';
 import MovieList from './components/MovieList.jsx'; 
+import Footer from './components/Footer.jsx';
 
 const SAMPLE_MOVIES = [
   {
@@ -65,6 +66,7 @@ function App() {
         watchlist={watchlist}
         onToggleWatchlist={handleToggleWatchlist}
       />
+      <Footer message="Contact me at my Tiktok! @fed_med" bottom="Copyright © 2026 Hey Fed Studio. All rights reserved."/>
     </BrowserRouter>
   );
 }
