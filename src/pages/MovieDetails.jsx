@@ -34,14 +34,14 @@ export default function MovieDetails(prop) {
                     style={{ height: "300px", borderRadius: "12px", objectFit: "cover" }}
                 />
 
-                <div style={{ flex: 1, minWidth: "260px" }}>
-                    <h1 style={{ margin: "0 0 10px 0", color: "#1f5a6e", display:"flex"}}>
+                <div style={{ flex: 1, minWidth: "260px", textAlign: "left"}}>
+                    <h1 style={{ margin: "0 20px 10px 0", color: "#1f5a6e", display:"flex", lineHeight: "1.1"}}>
                         {movie.title} ({movie.year})
                     </h1>
-                    <p style={{ fontSize: "1.1rem", margin: "0 0 16px 0", display: "flex"}}>
+                    <p style={{ fontSize: "1.1rem", margin: "0 0 16px 0", display: "flex", textAlign: "left"}}>
                         ☆ {movie.rating} / 10
                     </p>
-                    <p style={{ lineHeight: "1.6", color: "#374151", marginBottom: "24px", display:"flex" }}>
+                    <p style={{ lineHeight: "1.6", color: "#374151", marginBottom: "24px", display:"flex", textAlign: "left"}}>
                         {movie.overview || "No description available yet"}
                     </p>
 
